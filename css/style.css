@@ -13,24 +13,126 @@
   --cor-texto: #1f2937;
   --cor-texto-suave: #6b7280;
 
+  --cor-borda: #d6dbe6;
+
+  /* cores que mudam no modo escuro */
+  --cor-titulo: var(--cor-primaria);
+  --cor-link: var(--cor-primaria-media);
+  --cor-link-destaque: var(--cor-destaque-escura);
+  --cor-etiqueta: var(--cor-destaque-clara);
+  --cor-entrada: #ffffff;
+  --cor-erro: #c62828;
+  --cor-sucesso: #1e7a46;
+  --cor-grafico: #b85508;
+
   --raio: 12px;
   --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --largura-max: 1140px;
+
+  color-scheme: light;
+}
+
+/* MODO ESCURO: o js/tema.js coloca data-tema="escuro" na tag <html>
+   e só as variáveis são trocadas; o resto do CSS continua igual */
+:root[data-tema="escuro"] {
+  --cor-fundo: #11151f;
+  --cor-fundo-alt: #1a2030;
+  --cor-texto: #e5e7eb;
+  --cor-texto-suave: #a3aab8;
+  --cor-borda: #343d52;
+
+  --cor-titulo: #c9d1ff;
+  --cor-link: #a9b6ff;
+  --cor-link-destaque: var(--cor-destaque-suave);
+  --cor-etiqueta: #3b2a1b;
+  --cor-entrada: #11151f;
+  --cor-erro: #ff8a80;
+  --cor-sucesso: #6fd49a;
+  --cor-grafico: #e8711a;
+
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
 }
 
 
-/* ===== 2. BASE ===== */
+/* ===== 2. BASE (reset e tipografia) ===== */
+/* rolagem suave para os links do índice do artigo (só se o usuário não pediu menos animação) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* o cabeçalho é fixo: ao seguir um link interno (#secao), o navegador
+   desconta essa altura para o título não ficar escondido atrás dele */
+html {
+  scroll-padding-top: 6rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 h1, h2, h3 {
-  color: var(--cor-primaria);
+  margin: 0 0 0.5rem;
+  color: var(--cor-titulo);
   font-weight: 700;
+  line-height: 1.2;
 }
 
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+p,
+ul {
+  margin: 0 0 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+a {
+  color: var(--cor-link);
+}
+
+/* container próprio: centraliza o conteúdo e limita a largura */
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.introducao {
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+
+.link-final {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+/* só vertical, para não zerar o espaçamento lateral do .container */
 .secao {
-  padding: 3rem 0;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
 .titulo-secao {
@@ -40,32 +142,84 @@ h1, h2, h3 {
 }
 
 
-/* ===== 3. CABEÇALHO E MENU ===== */
+/* ===== 3. CABEÇALHO E MENU (Flexbox) ===== */
+/* sticky: o cabeçalho rola junto até o topo e fica preso lá */
 .cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   background-color: var(--cor-primaria);
   border-bottom: 4px solid var(--cor-destaque);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .logo {
+  color: #ffffff;
   font-family: monospace;
   font-size: 1.5rem;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .logo span {
   color: var(--cor-destaque-suave);
 }
 
-.cabecalho .nav-link {
-  font-weight: 500;
+.menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
 }
 
-.cabecalho .nav-link:hover {
+.menu-links a {
+  display: block;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu-links a:hover,
+.menu-links a:focus-visible {
   color: var(--cor-destaque-suave);
 }
 
-.cabecalho .nav-link.active {
-  border-bottom: 2px solid var(--cor-destaque);
+.menu-links a.ativo {
+  border-bottom-color: var(--cor-destaque);
+  color: #ffffff;
+}
+
+/* botão de tema (js/tema.js) */
+.botao-tema {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.botao-tema:hover,
+.botao-tema:focus-visible {
+  border-color: var(--cor-destaque);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 
@@ -83,7 +237,7 @@ h1, h2, h3 {
   margin: 0 auto 1rem;
 }
 
-.apresentacao .lead {
+.apresentacao .introducao {
   max-width: 700px;
   margin: 0 auto 2rem;
 }
@@ -98,26 +252,40 @@ h1, h2, h3 {
   color: #ffffff;
 }
 
-.topo-pagina .lead {
+.topo-pagina .introducao {
   max-width: 700px;
   margin: 0;
 }
 
 
 /* ===== 5. BOTÕES E LINKS ===== */
-.btn-destaque {
+.botao {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 8px;
   background-color: var(--cor-destaque);
   color: var(--cor-primaria);
+  font: inherit;
   font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.btn-destaque:hover {
+.botao:hover,
+.botao:focus-visible {
   background-color: var(--cor-destaque-escura);
   color: #ffffff;
 }
 
+.botao-grande {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.25rem;
+}
+
 .link-leia-mais {
-  color: var(--cor-destaque-escura);
+  color: var(--cor-link-destaque);
   font-weight: 600;
   text-decoration: none;
 }
@@ -134,12 +302,31 @@ h1, h2, h3 {
   gap: 1.5rem;
 }
 
-.card-artigo {
-  border: none;
+/* card próprio: coluna em Flexbox, com o link "Leia mais" sempre no fim */
+.card-artigo,
+.card-ferramenta {
+  display: flex;
+  flex-direction: column;
   border-radius: var(--raio);
+  background-color: var(--cor-fundo-alt);
   box-shadow: var(--sombra);
+}
+
+.card-artigo {
   overflow: hidden;
   transition: transform 0.2s;
+}
+
+.card-corpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 1rem;
+}
+
+.card-corpo .link-leia-mais {
+  margin-top: auto;
 }
 
 .card-artigo:hover {
@@ -147,6 +334,7 @@ h1, h2, h3 {
 }
 
 .card-artigo img {
+  width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
@@ -156,10 +344,7 @@ h1, h2, h3 {
 }
 
 .card-ferramenta {
-  border: none;
   border-top: 4px solid var(--cor-destaque);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
 }
 
 .card-ferramenta h3 {
@@ -171,8 +356,8 @@ h1, h2, h3 {
   margin-bottom: 0.5rem;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background-color: var(--cor-destaque-clara);
-  color: var(--cor-destaque-escura);
+  background-color: var(--cor-etiqueta);
+  color: var(--cor-link-destaque);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -289,7 +474,7 @@ h1, h2, h3 {
 }
 
 .corpo-artigo a {
-  color: var(--cor-destaque-escura);
+  color: var(--cor-link-destaque);
 }
 
 .artigo-figura {
@@ -304,12 +489,13 @@ h1, h2, h3 {
   box-shadow: var(--sombra);
 }
 
+/* min() garante que a imagem nunca passe da largura da tela */
 .artigo-figura-media img {
-  max-width: 480px;
+  max-width: min(480px, 100%);
 }
 
 .artigo-figura-pequena img {
-  max-width: 320px;
+  max-width: min(320px, 100%);
 }
 
 .artigo-figura figcaption {
@@ -318,13 +504,51 @@ h1, h2, h3 {
   color: var(--cor-texto-suave);
 }
 
+/* a tabela rola dentro do próprio bloco, sem empurrar a página para os lados */
+.tabela-rolagem {
+  max-width: 100%;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.tabela-artigo {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  background-color: var(--cor-fundo-alt);
+}
+
+.tabela-artigo caption {
+  caption-side: top;
+  padding: 0.75rem 1rem;
+  background-color: var(--cor-fundo-alt);
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.tabela-artigo th,
+.tabela-artigo td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.95rem;
+  text-align: left;
+  vertical-align: top;
+}
+
 .tabela-artigo thead th {
   background-color: var(--cor-primaria);
   color: #ffffff;
 }
 
-.tabela-artigo td {
-  font-size: 0.95rem;
+.tabela-artigo tbody th {
+  color: var(--cor-titulo);
+}
+
+.tabela-artigo tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 .artigo-fontes {
@@ -332,7 +556,7 @@ h1, h2, h3 {
   padding: 1.5rem;
   border-left: 5px solid var(--cor-destaque);
   border-radius: var(--raio);
-  background-color: var(--cor-destaque-clara);
+  background-color: var(--cor-etiqueta);
 }
 
 .artigo-fontes h2 {
@@ -381,7 +605,7 @@ h1, h2, h3 {
 
 .categoria-vazia {
   padding: 1.5rem;
-  border: 2px dashed #cbd2e1;
+  border: 2px dashed var(--cor-borda);
   border-radius: var(--raio);
   color: var(--cor-texto-suave);
 }
@@ -391,7 +615,7 @@ h1, h2, h3 {
 }
 
 .categoria-vazia a {
-  color: var(--cor-destaque-escura);
+  color: var(--cor-link-destaque);
   font-weight: 600;
 }
 
@@ -460,24 +684,350 @@ h1, h2, h3 {
   color: var(--cor-texto-suave);
 }
 
-.formulario .form-label {
+.campo {
+  margin-bottom: 1rem;
+}
+
+.rotulo {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
-.formulario legend.form-label {
-  font-size: 1rem;
+.grupo-opcoes {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
 }
 
-.formulario .form-control:focus,
-.formulario .form-select:focus,
-.formulario .form-check-input:focus {
+.entrada {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-entrada);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+textarea.entrada {
+  resize: vertical;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.opcao input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--cor-destaque);
+}
+
+.entrada:focus,
+.opcao input:focus-visible {
+  outline: none;
   border-color: var(--cor-destaque);
   box-shadow: 0 0 0 0.25rem rgba(244, 124, 32, 0.25);
 }
 
-.formulario .form-check-input:checked {
-  background-color: var(--cor-destaque);
+
+/* ===== 8.4 BUSCA E FILTRO DE ARTIGOS (js/busca.js) ===== */
+.filtro-artigos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--raio);
+  background-color: var(--cor-fundo-alt);
+  box-shadow: var(--sombra);
+}
+
+.filtro-busca {
+  flex: 1 1 280px;
+}
+
+.filtro-busca .entrada {
+  margin: 0;
+}
+
+.filtro-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filtro-botao {
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtro-botao:hover,
+.filtro-botao:focus-visible {
   border-color: var(--cor-destaque);
+}
+
+.filtro-botao[aria-pressed="true"] {
+  border-color: var(--cor-destaque);
+  background-color: var(--cor-destaque);
+  color: var(--cor-primaria);
+}
+
+.resultado-busca {
+  margin-bottom: 1.5rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.sem-resultados {
+  padding: 1.5rem;
+  border: 2px dashed var(--cor-borda);
+  border-radius: var(--raio);
+  color: var(--cor-texto-suave);
+}
+
+/* o atributo hidden precisa vencer o display: flex dos itens */
+.item-artigo[hidden] {
+  display: none;
+}
+
+
+/* ===== 8.5 POMODORO DE LEITURA (js/pomodoro.js) ===== */
+.pomodoro {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  width: 250px;
+  padding: 1rem 1.25rem;
+  border-top: 4px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  background-color: var(--cor-fundo-alt);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* na pausa a borda fica verde, para diferenciar do foco */
+.pomodoro.em-pausa {
+  border-top-color: #2f9e62;
+}
+
+.pomodoro-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pomodoro-titulo {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pomodoro-minimizar {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cor-texto);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pomodoro-fase {
+  margin: 0.5rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pomodoro-tempo {
+  margin: 0 0 0.75rem;
+  color: var(--cor-titulo);
+  font-family: monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pomodoro-botoes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.botao-secundario {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cor-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-secundario:hover,
+.botao-secundario:focus-visible {
+  border-color: var(--cor-destaque);
+}
+
+.pomodoro-aviso:empty {
+  display: none;
+}
+
+.pomodoro-aviso {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-link-destaque);
+}
+
+.pomodoro-ciclos {
+  margin: 0.5rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+/* minimizado: fica só o título, o tempo e o botão de iniciar/pausar */
+.pomodoro.minimizado {
+  width: auto;
+}
+
+.pomodoro.minimizado .pomodoro-fase,
+.pomodoro.minimizado .pomodoro-ciclos,
+.pomodoro.minimizado .pomodoro-aviso,
+.pomodoro.minimizado #pomodoro-zerar {
+  display: none;
+}
+
+.pomodoro.minimizado .pomodoro-tempo {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+}
+
+/* espaço extra no rodapé para o painel não cobrir o texto dele */
+.tem-pomodoro .rodape {
+  padding-bottom: 12rem;
+}
+
+
+/* ===== 8.6 RECURSOS DE LEITURA (js/leitura.js) ===== */
+.barra-progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40; /* acima do cabeçalho fixo */
+  width: 0;
+  height: 4px;
+  background-color: var(--cor-destaque);
+}
+
+.indice-artigo {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 5px solid var(--cor-primaria-media);
+  border-radius: var(--raio);
+  background-color: var(--cor-fundo-alt);
+  box-shadow: var(--sombra);
+}
+
+.indice-titulo {
+  margin: 0 0 0.5rem;
+  color: var(--cor-titulo);
+  font-weight: 700;
+}
+
+.indice-artigo ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.corpo-artigo .indice-artigo li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.corpo-artigo .indice-artigo a {
+  color: var(--cor-link);
+  text-decoration: none;
+}
+
+.corpo-artigo .indice-artigo a:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== 8.7 VALIDAÇÃO DOS FORMULÁRIOS (js/formularios.js) ===== */
+.entrada[aria-invalid="true"] {
+  border-color: var(--cor-erro);
+}
+
+.entrada[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 0.25rem rgba(198, 40, 40, 0.25);
+}
+
+.erro-campo {
+  margin: 0.35rem 0 0;
+  color: var(--cor-erro);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.erro-campo:empty,
+.mensagem-sucesso:empty {
+  display: none;
+}
+
+.mensagem-sucesso {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--cor-sucesso);
+  border-radius: 8px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-sucesso);
+  font-weight: 600;
+}
+
+
+/* ===== 8.8 GRÁFICO DE CATEGORIAS (js/grafico.js + Chart.js) ===== */
+.grafico-caixa {
+  position: relative; /* o Chart.js precisa de um pai com altura definida */
+  height: 300px;
+  padding: 1rem;
+  border-radius: var(--raio);
+  background-color: var(--cor-fundo-alt);
+  box-shadow: var(--sombra);
+}
+
+.grafico-aviso {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.grafico-legenda {
+  margin: 0.75rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
 }
 
 
@@ -501,6 +1051,37 @@ h1, h2, h3 {
 /* ===== 10. RESPONSIVIDADE (media queries) ===== */
 
 @media (max-width: 991px) {
+  /* cabeçalho compacto: logo e botão de tema na 1ª linha,
+     links numa linha só, que rola para o lado se não couber */
+  .menu {
+    gap: 0.25rem 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0;
+  }
+
+  .botao-tema {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .menu-links {
+    order: 2;
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox: esconde a barra de rolagem */
+  }
+
+  .menu-links::-webkit-scrollbar {
+    display: none; /* Chrome: esconde a barra de rolagem */
+  }
+
+  .menu-links a {
+    white-space: nowrap;
+  }
+
   .grade-cards,
   .grade-temas {
     grid-template-columns: repeat(2, 1fr);
@@ -512,6 +1093,17 @@ h1, h2, h3 {
 }
 
 @media (max-width: 767px) {
+  .pomodoro {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+  }
+
+  .pomodoro.minimizado {
+    left: auto;
+  }
+
   .apresentacao {
     padding: 3rem 0;
   }

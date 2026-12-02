@@ -6,32 +6,24 @@
   <title>LowLevelBlog — Sistemas Embarcados e IoT</title>
   <meta name="description" content="Blog sobre sistemas embarcados: microcontroladores STM32, programação em C, componentes eletrônicos e IoT.">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
 
   <header class="cabecalho">
-    <nav class="navbar navbar-expand-lg" data-bs-theme="dark">
-      <div class="container">
-        <a class="navbar-brand logo" href="index.html">&lt;LowLevel<span>Blog</span>/&gt;</a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
-                aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="menu-principal">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="artigos.html">Artigos</a></li>
-            <li class="nav-item"><a class="nav-link" href="categorias.html">Categorias</a></li>
-            <li class="nav-item"><a class="nav-link" href="ferramentas.html">Ferramentas</a></li>
-            <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
-            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
-          </ul>
-        </div>
-      </div>
+    <nav class="menu container" aria-label="Menu principal">
+      <a class="logo" href="index.html">&lt;LowLevel<span>Blog</span>/&gt;</a>
+      <ul class="menu-links">
+        <li><a class="ativo" aria-current="page" href="index.html">Home</a></li>
+        <li><a href="artigos.html">Artigos</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+      <button type="button" class="botao-tema" id="botao-tema" aria-label="Alternar tema" hidden>☾</button>
     </nav>
   </header>
 
@@ -40,11 +32,11 @@
     <section class="apresentacao">
       <div class="container">
         <h1>Sistemas embarcados, do registrador à nuvem</h1>
-        <p class="lead">
+        <p class="introducao">
           O LowLevelBlog fala sobre microcontroladores (com foco na linha STM32 da STMicroelectronics),
           programação em C, componentes eletrônicos e IoT, de forma direta para estudantes e iniciantes.
         </p>
-        <a class="btn btn-destaque btn-lg" href="artigos.html">Ver todos os artigos</a>
+        <a class="botao botao-grande" href="artigos.html">Ver todos os artigos</a>
       </div>
     </section>
 
@@ -53,32 +45,32 @@
 
       <div class="grade-cards">
 
-        <article class="card card-artigo">
-          <img src="img/artigos/ia-esportes-capa.png" class="card-img-top" alt="Jogador de futebol cercado por ícones digitais de batimentos cardíacos e cronômetro">
-          <div class="card-body">
+        <article class="card-artigo">
+          <img src="img/artigos/ia-esportes-capa.png" alt="Jogador de futebol cercado por ícones digitais de batimentos cardíacos e cronômetro">
+          <div class="card-corpo">
             <span class="categoria">IoT</span>
-            <h3 class="card-title">IA de borda e sensores no esporte</h3>
-            <p class="card-text">Wearables com sensores e IA embarcada analisam o desempenho de atletas em tempo real, direto no campo, sem esperar pela nuvem.</p>
+            <h3>IA de borda e sensores no esporte</h3>
+            <p>Wearables com sensores e IA embarcada analisam o desempenho de atletas em tempo real, direto no campo, sem esperar pela nuvem.</p>
             <a href="artigo-ia-de-borda-esportes.html" class="link-leia-mais">Leia mais &rarr;</a>
           </div>
         </article>
 
-        <article class="card card-artigo">
-          <img src="img/artigos/energia-capa.jpg" class="card-img-top" alt="Carro com a carroceria transparente mostrando o chassi e a bateria">
-          <div class="card-body">
+        <article class="card-artigo">
+          <img src="img/artigos/energia-capa.jpg" alt="Carro com a carroceria transparente mostrando o chassi e a bateria">
+          <div class="card-corpo">
             <span class="categoria">Componentes</span>
-            <h3 class="card-title">Distribuição inteligente de energia nos carros</h3>
-            <p class="card-text">Como e-fuses, drivers e PMICs estão substituindo a velha caixa de fusíveis e mudando o caminho da energia dentro do carro.</p>
+            <h3>Distribuição inteligente de energia nos carros</h3>
+            <p>Como e-fuses, drivers e PMICs estão substituindo a velha caixa de fusíveis e mudando o caminho da energia dentro do carro.</p>
             <a href="artigo-distribuicao-energia.html" class="link-leia-mais">Leia mais &rarr;</a>
           </div>
         </article>
 
-        <article class="card card-artigo">
-          <img src="img/artigos/humanoides-capa.jpg" class="card-img-top" alt="Robô humanoide prateado em pé ao lado de uma mão robótica">
-          <div class="card-body">
+        <article class="card-artigo">
+          <img src="img/artigos/humanoides-capa.jpg" alt="Robô humanoide prateado em pé ao lado de uma mão robótica">
+          <div class="card-corpo">
             <span class="categoria">Componentes</span>
-            <h3 class="card-title">Robôs humanoides: a inteligência começa nos sensores</h3>
-            <p class="card-text">Os humanoides estão chegando às fábricas. Veja quais sensores, motores e circuitos de energia existem por trás da IA.</p>
+            <h3>Robôs humanoides: a inteligência começa nos sensores</h3>
+            <p>Os humanoides estão chegando às fábricas. Veja quais sensores, motores e circuitos de energia existem por trás da IA.</p>
             <a href="artigo-robos-humanoides.html" class="link-leia-mais">Leia mais &rarr;</a>
           </div>
         </article>
@@ -110,7 +102,7 @@
 
         </div>
 
-        <p class="text-center mt-4">
+        <p class="link-final">
           <a href="sobre.html" class="link-leia-mais">Conheça a proposta do blog &rarr;</a>
         </p>
       </div>
@@ -128,6 +120,5 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
